@@ -33,7 +33,7 @@ classdef(Abstract,Sealed)PathManager
 			%See also MATLAB.General.PathManager.Uninstall
 			CurrentPaths=path;
 			%必须先获取权限再restore，restore以后无法再调用外部方法
-			MATLAB.internal.WindowsAPI.Get_pathdef_permission.Call;
+			MATLAB.internal.WindowsAPI.Get_pathdef_permission;
 			%% 恢复默认路径到pathdef，无法调用任何非内置外部函数
 			restoredefaultpath;
 			%必须用私有函数，因为restoredefaultpath后找不到任何包路径
@@ -41,7 +41,7 @@ classdef(Abstract,Sealed)PathManager
 			%必须先save再还原，否则会把工具箱路径也给写进pathdef
 			path(CurrentPaths);
 			%% 路径恢复，恢复调用外部函数
-			MATLAB.internal.WindowsAPI.Install_path_manager.Call;
+			MATLAB.internal.WindowsAPI.Install_path_manager;
 			clear savepath
 		end
 		function Uninstall
@@ -58,7 +58,7 @@ classdef(Abstract,Sealed)PathManager
 					ME.rethrow;
 				end
 			end
-			MATLAB.internal.WindowsAPI.Uninstall_path_manager.Call;
+			MATLAB.internal.WindowsAPI.Uninstall_path_manager;
 			clear savepath
 			restoredefaultpath;
 			path(path,SharedPaths);
