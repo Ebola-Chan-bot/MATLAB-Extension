@@ -4,7 +4,7 @@ arguments
 end
 persistent pVersion
 if isempty(pVersion)||AlwaysCheck
-	V='20.2.6';
+	V='20.3.0';
 	if~isempty(metafunction('TextAnalytics.CheckUpdateFromGitHub'))
 		TextAnalytics.CheckUpdateFromGitHub('https://github.com/Ebola-Chan-bot/MATLAB-Extension/releases','埃博拉酱的MATLAB扩展',['v',V]);
 	end

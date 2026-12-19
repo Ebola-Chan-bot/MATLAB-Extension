@@ -331,6 +331,9 @@ function [Lines,Texts]=PLine(Descriptors)
 %对PLine进行重新微调
 function PLineRetune(Lines,Texts)
 
+%在指定位置为坐标区绘制比例尺
+function Ax=ScaleBar(Position,Ax,options)
+
 %统一各坐标区的XYZC轴范围
 function varargout=UnifyAxesLims(Axes,varargin)
 

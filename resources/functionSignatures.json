@@ -2988,6 +2988,32 @@
 			}
 		]
 	},
+	"MATLAB.Graphics.ScaleBar":{
+		"inputs":[
+			{
+				"name":"Position",
+				"kind":"required",
+				"type":"real",
+				"purpose":"大小和位置"
+			},
+			{
+				"name":"Parent",
+				"kind":"ordered",
+				"type":["scalar","matlab.graphics.axis.Axes"],
+				"purpose":"父坐标区"
+			},
+			{
+				"name":"XUnit",
+				"kind":"namevalue",
+				"purpose":"X轴数值单位"
+			},
+			{
+				"name":"YUnit",
+				"kind":"namevalue",
+				"purpose":"Y轴数值单位"
+			}
+		]
+	},
 	"MATLAB.Graphics.UnifyAxesLims": {
 		"inputs": [
 			{
