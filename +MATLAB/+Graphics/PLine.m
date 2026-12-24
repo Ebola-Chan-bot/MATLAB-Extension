@@ -211,8 +211,8 @@ for D=1:NumPLines
 		end
 		Texts(D)=T;
 	else
-		Descriptors.XData(D,:)=XData;
-		Descriptors.YData(D,:)=YData;
+		Descriptors.XData(D,1:2)=XData;
+		Descriptors.YData(D,1:2)=YData;
 	end
 end
 if ~VerticalPLine
