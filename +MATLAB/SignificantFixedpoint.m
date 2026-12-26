@@ -38,7 +38,11 @@ Level(Logical)=Level(Logical)+1;
 LevelMultiplier(Logical)=LevelMultiplier(Logical)*10;
 FixedPoints=compose('%.0f',gather(Numbers.*SignificanceMultiplier./LevelMultiplier));
 FixedPoints(Zeros)={repmat('0',1,Significance)};
+MissingNumbers=ismissing(Numbers);
 for F=1:numel(FixedPoints)
+	if MissingNumbers(F)
+		continue;
+	end
 	L=Level(F);
 	if L<1
 		FixedPoints{F}=['0.',repmat('0',1,-L),FixedPoints{F}];
@@ -49,6 +53,7 @@ for F=1:numel(FixedPoints)
 	end
 end
 FixedPoints=string(FixedPoints);
+FixedPoints(MissingNumbers)=missing;
 FixedPoints(Negative)="-"+FixedPoints(Negative);
 
 %[appendix]{"version":"1.0"}

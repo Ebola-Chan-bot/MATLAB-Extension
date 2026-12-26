@@ -88,17 +88,17 @@ for D=1:NumPLines
 						YData=YData([1,1]);
 						Index=[];
 					else
-						MATLAB.Exception.Invalid_Descriptor.Throw({'无法确认单一Scatter集内的关键点';Descriptors(D,:)});
+						MATLAB.Exception.Invalid_Descriptor.Throw("无法确认单一Scatter集内的关键点"+newline+formattedDisplayText(Descriptors(D,:)));
 					end
 				else
 					Index=[1,numel(XData)];
 				end
 			else
-				MATLAB.Exception.Invalid_Descriptor.Throw({'不允许为相同对象指定单一索引';Descriptors(D,:)});
+				MATLAB.Exception.Invalid_Descriptor.Throw("不允许为相同对象指定单一索引"+newline+formattedDisplayText(Descriptors(D,:)));
 			end
 		else
 			if IndexB==0
-				MATLAB.Exception.Invalid_Descriptor.Throw({'不允许为相同对象指定单一索引';Descriptors(D,:)});
+				MATLAB.Exception.Invalid_Descriptor.Throw("不允许为相同对象指定单一索引"+newline+formattedDisplayText(Descriptors(D,:)));
 			else
 				Index=[IndexA, IndexB];
 			end
